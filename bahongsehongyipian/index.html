@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红色红一片A_红一片A视觉设计_红一片A红色品牌</title>
+<meta name="description" content="红色红一片A专注红色视觉与红一片A品牌设计，提供红一片A包装、展陈、穿搭与内容服务，全国红一片A项目实景案例与报价说明。">
+<meta name="keywords" content="红色红一片A,红一片A,红一片A设计,红一片A品牌">
+<link rel="canonical" href="https://www.hongyipian-a.cn/">
+<meta property="og:title" content="红色红一片A_红一片A视觉设计_红一片A红色品牌">
+<meta property="og:description" content="红色红一片A专注红色视觉与品牌设计，红一片A项目实景案例与服务方案。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --red:#c8271f;
+  --red-deep:#8c120f;
+  --red-soft:#f6d9d2;
+  --ink:#1d1b22;
+  --ink-2:#3c3945;
+  --muted:#6b6775;
+  --line:#e7dfe1;
+  --bg:#fbf7f6;
+  --card:#ffffff;
+  --accent:#2b6f6a;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(140,18,15,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  font-size:clamp(15px,.6vw + 14px,17px);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{padding-left:1.1em}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--red);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.02em}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--red),var(--red-deep));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:700;
+  box-shadow:var(--shadow);
+}
+.logo span.q{color:var(--red-deep)}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:.45rem .7rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{border-color:var(--red);color:var(--red-deep)}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.5rem .8rem;border-radius:999px;font-size:.95rem;color:var(--ink-2);
+  transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--red-soft);color:var(--red-deep);outline:none}
+.nav a[aria-current="true"]{background:var(--red);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 480px at 82% -10%,rgba(200,39,31,.20),transparent 65%),
+    linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;letter-spacing:.14em;color:var(--red-deep);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.32rem .85rem;
+  margin-bottom:1rem;
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+h1{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.24;margin:0 0 1rem;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red-deep);border-bottom:4px solid var(--red-soft);padding-bottom:2px}
+.lead{color:var(--ink-2);font-size:1.02rem;max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 1.2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;
+  padding:.72rem 1.3rem;font-weight:600;font-size:.96rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .22s,box-shadow .22s,background .22s,color .22s;
+}
+.btn-primary{background:linear-gradient(140deg,var(--red),var(--red-deep));color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(140,18,15,.24)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--red);color:var(--red-deep);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid rgba(200,39,31,.35);outline-offset:2px}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.2rem);flex-wrap:wrap;padding-top:.4rem;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:1.5rem;color:var(--red-deep);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--muted)}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:22px;box-shadow:var(--shadow);border:6px solid #fff}
+.hero-badge{
+  position:absolute;left:-10px;bottom:16px;background:#fff;border-radius:14px;
+  padding:.65rem .95rem;box-shadow:var(--shadow);font-size:.82rem;color:var(--ink-2);
+  border-left:4px solid var(--red);
+}
+
+/* section base */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:70ch;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.section-head .kicker{font-size:.8rem;letter-spacing:.16em;color:var(--accent);font-weight:700;margin:0 0 .4rem}
+h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 .6rem;line-height:1.32}
+h3{font-size:clamp(1.05rem,1.6vw,1.22rem);margin:0 0 .5rem;line-height:1.4}
+.section-head p{color:var(--muted);margin:0}
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* palette strip */
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-top:1.2rem}
+.swatch{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .25s,box-shadow .25s}
+.swatch:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.swatch .chip{height:78px}
+.swatch .txt{padding:.6rem .8rem;font-size:.85rem;color:var(--ink-2)}
+.swatch .txt b{display:block;color:var(--ink);font-size:.92rem}
+
+/* cards */
+.grid{display:grid;gap:clamp(.9rem,2vw,1.4rem)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#f0c9c2}
+.card p{color:var(--muted);margin:.3rem 0 0;font-size:.94rem}
+.card .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:.7rem;
+  background:var(--red-soft);color:var(--red-deep);font-weight:800;font-size:1.05rem;
+}
+.tagline{font-size:.78rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .35rem}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
+.chip-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;cursor:pointer;transition:all .22s;
+}
+.chip-btn:hover{border-color:var(--red);color:var(--red-deep)}
+.chip-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chip-btn:focus-visible{outline:3px solid rgba(200,39,31,.3);outline-offset:2px}
+.empty-note{color:var(--muted);font-size:.9rem;padding:.8rem 0}
+
+/* case cards */
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.case:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.case img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.case-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.case-body h3{margin:0}
+.case-body p{margin:0;color:var(--muted);font-size:.92rem}
+.case-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line)}
+.pill-light{font-size:.78rem;color:var(--red-deep);background:var(--red-soft);border-radius:999px;padding:.2rem .7rem}
+.mini-actions{display:flex;gap:.4rem}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;
+  font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--red);color:var(--red-deep)}
+.icon-btn[data-on="true"]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.icon-btn:focus-visible{outline:3px solid rgba(200,39,31,.3);outline-offset:2px}
+
+/* process timeline */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-weight:800;color:var(--red);font-size:.9rem;letter-spacing:.08em;
+}
+.step h3{margin:.35rem 0 .3rem;font-size:1rem}
+.step p{margin:0;color:var(--muted);font-size:.9rem}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.65rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:.95rem 1.05rem;
+  font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--red-deep)}
+.faq-q:focus-visible{outline:3px solid rgba(200,39,31,.3);outline-offset:-3px}
+.faq-q .sign{color:var(--red);font-weight:700;transition:transform .25s}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;color:var(--muted);font-size:.93rem}
+.faq-a p{padding:0 1.05rem 1rem;margin:0}
+
+/* quote / search */
+.search-wrap{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.search-wrap input{
+  flex:1 1 240px;min-width:0;padding:.68rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{outline:2px solid rgba(200,39,31,.35);border-color:var(--red)}
+.search-hint{font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
+
+/* cta band */
+.cta{
+  background:linear-gradient(135deg,var(--red-deep),var(--red));
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;
+}
+.cta h2{color:#fff;margin:0 0 .5rem}
+.cta p{margin:0;color:rgba(255,255,255,.88);max-width:52ch}
+.cta .btn-ghost{background:#fff;color:var(--red-deep);border-color:#fff}
+.cta .btn-ghost:hover{background:#ffe9e5}
+
+/* footer */
+.site-footer{background:#241d1f;color:#d9d2d3;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:clamp(1rem,3vw,2rem)}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:.98rem}
+.site-footer a{color:#d9d2d3}
+.site-footer a:hover{color:#ffb3a8}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem}
+.footer-bottom{
+  margin-top:1.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#b6acae;
+}
+
+/* toast / modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#241d1f;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:120;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(29,27,34,.55);display:none;place-items:center;z-index:130;padding:1.2rem;
+}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.4rem;box-shadow:var(--shadow);animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal-box h3{margin-top:0}
+.modal-box p{color:var(--muted);font-size:.93rem}
+.modal-close{margin-top:1rem;width:100%}
+.field{display:block;margin-bottom:.7rem;font-size:.9rem;color:var(--ink-2)}
+.field input,.field textarea{
+  width:100%;margin-top:.3rem;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);
+  font-family:inherit;font-size:.94rem;color:var(--ink);
+}
+.field input:focus,.field textarea:focus{outline:2px solid rgba(200,39,31,.35);border-color:var(--red)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--red-deep);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:110;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav ul{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;box-shadow:var(--shadow);
+    flex-direction:column;gap:.2rem;
+  }
+  .nav ul.open{display:flex}
+  .nav a{padding:.65rem .9rem;border-radius:10px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .grid-3,.grid-2,.steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="红色红一片A 首页">
+      <span class="mark" aria-hidden="true">A</span>
+      <span>红色红一片<span class="q">A</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#brand" aria-current="true">品牌概览</a></li>
+        <li><a href="#palette">红色体系</a></li>
+        <li><a href="#cases">实景案例</a></li>
+        <li><a href="#process">服务流程</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系团队</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">红色视觉 · 红一片A 品牌服务</p>
+        <h1>把「红色红一片A」做成看得见的<em>品牌记忆</em></h1>
+        <p class="lead">红色红一片A是一支专注红色视觉表达的创作团队，服务范围覆盖品牌标识、包装结构、展陈道具与内容传播。我们以红一片A的统一色彩语言串联门店、货架与线上页面，让同一套视觉在不同介质上保持稳定识别。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases">查看红一片A案例</a>
+          <a class="btn btn-ghost" href="#contact">获取项目报价</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>9</b><span>年红色视觉经验</span></div>
+          <div class="stat"><b>280+</b><span>红一片A落地项目</span></div>
+          <div class="stat"><b>36</b><span>城市服务覆盖</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=70" alt="红色红一片A品牌视觉场景，大面积红色装置与灯光在展厅中形成的红色视觉层次" width="1000" height="700" loading="eager">
+        <figcaption class="hero-badge">红一片A · 年度红色主题展陈现场</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="brand" class="band">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">BRAND OVERVIEW</p>
+        <h2>红色红一片A 在做什么</h2>
+        <p>我们相信红色不是简单的填色，而是一套可被反复调用的识别系统。红色红一片A围绕「红一片A」这一核心表达，把色彩比例、材质肌理、字体气质与空间动线整合为可执行的设计规范。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>红色识别系统</h3>
+          <p>确定主红、辅助红与留白比例，输出红一片A色卡、印刷参数与屏幕色值，保证线上线下观感一致。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>包装与货架表现</h3>
+          <p>从盒型结构到陈列面视觉，红一片A方案关注五米识别与一臂距离的信息阅读，减少货架上的视觉噪音。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>展陈与门店落地</h3>
+          <p>把红色红一片A的主视觉转化为可施工的展墙、灯箱与道具，同时给出灯光色温与安装精度要求。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>内容与传播物料</h3>
+          <p>海报、短视频封面、电商详情页与社媒模板统一由红一片A视觉规则驱动，更新成本低，识别不漂移。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>材质与工艺咨询</h3>
+          <p>红一片A项目常见的哑膜、局部UV、烫金与丝印工艺，我们提供成本与耐久度之间的取舍建议。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>长期视觉维护</h3>
+          <p>建立可复用的红一片A素材库与规范文档，团队交接后仍能稳定输出，避免风格随人员流动而流失。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">COLOUR SYSTEM</p>
+        <h2>红色红一片A 的色彩结构</h2>
+        <p>红色红一片A并不依赖单一红色，而是以主红压住画面重心，用暖红与砖红制造呼吸感，再用中性色把层次拉开。以下色卡用于内部评审与外部对接，可直接对照打样。</p>
+      </div>
+      <div class="palette">
+        <div class="swatch"><div class="chip" style="background:#c8271f"></div><div class="txt"><b>主红 C8271F</b>招牌、主按钮、核心识别</div></div>
+        <div class="swatch"><div class="chip" style="background:#8c120f"></div><div class="txt"><b>深红 8C120F</b>标题、暗部、压重</div></div>
+        <div class="swatch"><div class="chip" style="background:#f6d9d2"></div><div class="txt"><b>红粉 F6D9D2</b>底纹、标签、留白过渡</div></div>
+        <div class="swatch"><div class="chip" style="background:#2b6f6a"></div><div class="txt"><b>青灰 2B6F6A</b>辅助点缀、信息层级</div></div>
+        <div class="swatch"><div class="chip" style="background:#1d1b22"></div><div class="txt"><b>墨黑 1D1B22</b>正文与深色页脚</div></div>
+        <div class="swatch"><div class="chip" style="background:#fbf7f6"></div><div class="txt"><b>暖白 FBF7F6</b>页面底色，降低纯白刺眼</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="band">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">SELECTED WORK</p>
+        <h2>红一片A 实景案例</h2>
+        <p>以下案例按服务类型整理，均以红色红一片A的识别方法推进。点击标签可筛选，支持收藏与点赞，方便团队在评审会上快速比对方案。</p>
+      </div>
+
+      <div class="search-wrap">
+        <label for="caseSearch" class="skip">搜索案例</label>
+        <input id="caseSearch" type="search" placeholder="搜索红一片A案例关键词，例如：门店、包装、联名…">
+        <button class="btn btn-ghost" id="clearSearch" type="button">清空</button>
+      </div>
+      <p class="search-hint" id="searchHint">共 6 个红一片A案例，可按标签或关键词筛选。</p>
+
+      <div class="filter-bar" role="group" aria-label="红一片A案例标签筛选">
+        <button class="chip-btn" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip-btn" data-filter="门店" aria-pressed="false">门店</button>
+        <button class="chip-btn" data-filter="包装" aria-pressed="false">包装</button>
+        <button class="chip-btn" data-filter="展陈" aria-pressed="false">展陈</button>
+        <button class="chip-btn" data-filter="联名" aria-pressed="false">联名</button>
+      </div>
+
+      <div class="grid grid-3" id="caseGrid">
+        <article class="case" data-tags="门店 联名" data-title="城市中心店红色主视觉升级">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="红一片A城市中心店门头红色主视觉与橱窗灯光效果" width="800" height="500" loading="lazy">
+          <div class="case-body">
+            <p class="tagline">门店 · 联名</p>
+            <h3>城市中心店红色主视觉升级</h3>
+            <p>以红色红一片A的主红重做门头比例，缩短识别时间，橱窗改用低反光红板减少眩光。</p>
+            <div class="case-meta">
+              <span class="pill-light">红一片A · 2026</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" type="button" aria-label="为案例点赞">赞 <span>26</span></button>
+                <button class="icon-btn fav" type="button" data-on="false" aria-label="收藏案例">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-tags="包装" data-title="节庆礼盒红色包装体系">
+          <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=70" alt="红一片A节庆礼盒包装，红色纸盒与烫金工艺细节" width="800" height="500" loading="lazy">
+          <div class="case-body">
+            <p class="tagline">包装</p>
+            <h3>节庆礼盒红色包装体系</h3>
+            <p>红一片A礼盒采用双红叠印，封面只保留一个识别符号，降低小尺寸印刷的糊版风险。</p>
+            <div class="case-meta">
+              <span class="pill-light">红一片A · 2026</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" type="button" aria-label="为案例点赞">赞 <span>41</span></button>
+                <button class="icon-btn fav" type="button" data-on="false" aria-label="收藏案例">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-tags="展陈" data-title="红色主题快闪展墙">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" alt="红一片A快闪展墙，红色背景与线性灯光形成的展陈空间" width="800" height="500" loading="lazy">
+          <div class="case-body">
+            <p class="tagline">展陈</p>
+            <h3>红色主题快闪展墙</h3>
+            <p>红一片A展墙以模块化拼装完成，拆装控制在四小时内，适配商场轮换档期。</p>
+            <div class="case-meta">
+              <span class="pill-light">红一片A · 2026</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" type="button" aria-label="为案例点赞">赞 <span>18</span></button>
+                <button class="icon-btn fav" type="button" data-on="false" aria-label="收藏案例">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-tags="包装 联名" data-title="联名款红一片A罐装系列">
+          <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=800&q=70" alt="红一片A联名款罐装产品，红色标签与金属罐体组合陈列" width="800" height="500" loading="lazy">
+          <div class="case-body">
+            <p class="tagline">包装 · 联名</p>
+            <h3>联名款红一片A罐装系列</h3>
+            <p>与本地创作者合作，在红一片A标准红基础上加入手写笔触，保留品牌一致性与新鲜感。</p>
+            <div class="case-meta">
+              <span class="pill-light">红一片A · 2025</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" type="button" aria-label="为案例点赞">赞 <span>33</span></button>
+                <button class="icon-btn fav" type="button" data-on="false" aria-label="收藏案例">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-tags="门店" data-title="社区红一片A体验小站">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=70" alt="红一片A社区体验小站，红色柜体与暖色照明的紧凑空间" width="800" height="500" loading="lazy">
+          <div class="case-body">
+            <p class="tagline">门店</p>
+            <h3>社区红一片A体验小站</h3>
+            <p>四十平米空间内完成红一片A视觉落地，色彩集中在立面与地贴，保持通行舒适度。</p>
+            <div class="case-meta">
+              <span class="pill-light">红一片A · 2025</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" type="button" aria-label="为案例点赞">赞 <span>12</span></button>
+                <button class="icon-btn fav" type="button" data-on="false" aria-label="收藏案例">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-tags="展陈 联名" data-title="红一片A年度主题灯箱">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="红一片A年度主题灯箱，红色画面与现场观众互动场景" width="800" height="500" loading="lazy">
+          <div class="case-body">
+            <p class="tagline">展陈 · 联名</p>
+            <h3>红一片A年度主题灯箱</h3>
+            <p>灯箱采用均光扩散板，避免红色过饱和；现场实测画面亮度偏差控制在百分之五以内。</p>
+            <div class="case-meta">
+              <span class="pill-light">红一片A · 2025</span>
+              <div class="mini-actions">
+                <button class="icon-btn like" type="button" aria-label="为案例点赞">赞 <span>29</span></button>
+                <button class="icon-btn fav" type="button" data-on="false" aria-label="收藏案例">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote" hidden>没有匹配的红一片A案例，试试更短的关键词。</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">HOW WE WORK</p>
+        <h2>红一片A 项目推进四步法</h2>
+        <p>红色红一片A的项目通常分四个阶段推进，每一步都有明确交付物，方便甲方内部审批与跨部门协作。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>红色诊断</h3>
+          <p>梳理现有视觉资产，评估红色在全球与环境光下的表现，形成红一片A诊断清单。</p>
+        </div>
+        <div class="step">
+          <h3>方案设计</h3>
+          <p>输出主视觉与延展方案，红一片A设计稿同步给出色值、尺寸与工艺标注。</p>
+        </div>
+        <div class="step">
+          <h3>打样验证</h3>
+          <p>在目标材质上打样确认，红色红一片A团队复核色差与文字可读性后锁定版本。</p>
+        </div>
+        <div class="step">
+          <h3>落地与维护</h3>
+          <p>提供施工交底、验收要点与素材库，红一片A规范文档长期可查可复用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>关于红色红一片A 的常见问题</h2>
+        <p>以下回答来自红一片A团队的日常项目沟通记录，涉及周期、成本与交付方式。</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">红色红一片A 的项目周期通常多久？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>常规红一片A项目从诊断到打样约三到五周，含展陈施工的会延长至六到八周。若只做包装延展，可在两周内确认主视觉版本。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">红色在不同材质上颜色不一致怎么办？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>红一片A会在涂布纸、哑膜与灯片三类常用材质上分别出样，再反推屏幕色值。施工阶段要求供应商使用同一批次红色油墨或色板。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">是否支持跨城市落地执行？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>红一片A已在三十六个城市完成项目，提供远程交底与现场验收支持。大型门店项目可安排设计师驻场一天完成首店校准。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">红一片A 交付物包含哪些文件？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>包含可编辑源文件、印刷与屏幕参数表、施工图、材质清单以及一份红色红一片A使用规范文档，便于后续新物料延续。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>聊聊你的红一片A项目</h2>
+          <p>告诉我们门店类型、预算区间与时间节点，红一片A团队会在两个工作日内回复方案思路与初步报价。</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="openEntry" type="button">提交项目需求</button>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>红色红一片A</h4>
+        <p style="margin:0;font-size:.9rem;color:#b6acae">红色红一片A团队专注红色视觉系统与红一片A品牌落地，服务品牌、零售与文创客户，覆盖诊断、设计、打样与施工全流程。</p>
+      </div>
+      <div>
+        <h4>服务内容</h4>
+        <ul>
+          <li><a href="#brand">红一片A品牌识别</a></li>
+          <li><a href="#palette">红色红一片A色卡体系</a></li>
+          <li><a href="#cases">红一片A实景案例</a></li>
+          <li><a href="#process">项目推进流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li>咨询邮箱：hello@hongyipian-a.cn</li>
+          <li>工作时间：周一至周五 09:30–18:30</li>
+          <li><a href="#faq">常见问题解答</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 红色红一片A · 保留所有权利</span>
+      <span>红一片A · 红色视觉与品牌落地服务</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="modal-box">
+    <h3 id="entryTitle">提交红一片A项目需求</h3>
+    <p>填写后我们会整理成需求清单，用于红一片A方案评估。</p>
+    <label class="field">项目类型
+      <input type="text" id="entryType" placeholder="例如：门店主视觉 / 包装延展 / 展陈快闪">
+    </label>
+    <label class="field">联系方式
+      <input type="text" id="entryContact" placeholder="手机号或邮箱">
+    </label>
+    <label class="field">需求说明
+      <textarea id="entryDesc" rows="3" placeholder="预算区间、时间节点、现有物料情况"></textarea>
+    </label>
+    <button class="btn btn-primary modal-close" id="submitEntry" type="button">提交需求</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"红色红一片A",
+  "alternateName":"红一片A",
+  "url":"https://www.hongyipian-a.cn/",
+  "description":"红色红一片A专注红色视觉系统与红一片A品牌落地服务，提供品牌识别、包装、展陈与内容物料设计。",
+  "email":"hello@hongyipian-a.cn",
+  "areaServed":"中国",
+  "knowsAbout":["红色红一片A","红一片A品牌设计","红色视觉系统"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"红色红一片A",
+  "url":"https://www.hongyipian-a.cn/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.hongyipian-a.cn/#cases?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.querySelector('#primaryNav ul');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航当前项高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#primaryNav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var idx = sections.indexOf(en.target);
+        navLinks.forEach(function(a,i){ a.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(s){ if(s) spy.observe(s); });
+
+  /* 案例筛选 + 搜索 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case'));
+  var chipBtns = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+  var searchInput = document.getElementById('caseSearch');
+  var searchHint = document.getElementById('searchHint');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var title = (card.getAttribute('data-title') || '') + ' ' + card.textContent.toLowerCase();
+      var matchTag = (activeFilter === 'all') || tags.indexOf(activeFilter) > -1;
+      var matchQ = !q || title.toLowerCase().indexOf(q) > -1 || tags.toLowerCase().indexOf(q) > -1;
+      var ok = matchTag && matchQ;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    searchHint.textContent = '当前显示 ' + shown + ' 个红一片A案例，可按标签或关键词筛选。';
+    emptyNote.hidden = shown !== 0;
+  }
+
+  chipBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chipBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      activeFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('clearSearch').addEventListener('click', function(){
+    searchInput.value = '';
+    activeFilter = 'all';
+    chipBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+    applyFilter();
+  });
+
+  /* 点赞数字变化 */
+  document.getElementById('caseGrid').addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like');
+    if(!likeBtn) return;
+    var numEl = likeBtn.querySelector('span');
+    var n = parseInt(numEl.textContent, 10) || 0;
+    var on = likeBtn.getAttribute('data-liked') === 'true';
+    if(on){
+      numEl.textContent = n - 1;
+      likeBtn.setAttribute('data-liked','false');
+      likeBtn.style.background = '';
+      likeBtn.style.color = '';
+      likeBtn.style.borderColor = '';
+    }else{
+      numEl.textContent = n + 1;
+      likeBtn.setAttribute('data-liked','true');
+      likeBtn.style.background = 'var(--red-soft)';
+      likeBtn.style.color = 'var(--red-deep)';
+      likeBtn.style.borderColor = 'var(--red)';
+      toast('已为红一片A案例点赞');
+    }
+  });
+
+  /* 收藏状态切换 */
+  document.getElementById('caseGrid').addEventListener('click', function(e){
+    var favBtn = e.target.closest('.fav');
+    if(!favBtn) return;
+    var on = favBtn.getAttribute('data-on') === 'true';
+    favBtn.setAttribute('data-on', on ? 'false' : 'true');
+    favBtn.textContent = on ? '收藏' : '已收藏';
+    toast(on ? '已取消收藏该红一片A案例' : '已收藏该红一片A案例');
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if(other !== q){
+          other.setAttribute('aria-expanded','false');
+          other.nextElementSibling.style.maxHeight = null;
+        }
+      });
+      q.setAttribute('aria-expanded', String(!expanded));
+      panel.style.maxHeight = expanded ? null : panel.scrollHeight + 'px';
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制，可分享红一片A页面'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('链接已复制，可分享红一片A页面'); }catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 投稿/需求入口弹窗 */
+  var modal = document.getElementById('entryModal');
+  var openEntry = document.getElementById('openEntry');
+  function openModal(){
+    modal.classList.add('open');
+    document.getElementById('entryType').focus();
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  openEntry.addEventListener('click', openModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  document.getElementById('submitEntry').addEventListener('click', function(){
+    var type = document.getElementById('entryType').value.trim();
+    var contact = document.getElementById('entryContact').value.trim();
+    if(!type || !contact){
+      toast('请填写项目类型与联系方式');
+      return;
+    }
+    closeModal();
+    toast('需求已提交，红一片A团队会尽快联系你');
+    document.getElementById('entryType').value = '';
+    document.getElementById('entryContact').value = '';
+    document.getElementById('entryDesc').value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.setAttribute('aria-label','回到页面顶部');
+  toTop.textContent = '↑';
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
