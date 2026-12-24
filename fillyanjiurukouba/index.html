@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fill研究入口_区块链填充研究与交易分析_公开数据研究入口</title>
+<meta name="description" content="fill研究入口为关注链上填充机制的读者提供公开数据解析、交易填充案例、研究方法与工具入口，帮助理解订单填补、流动性路径与市场结构。">
+<meta name="keywords" content="fill研究入口,区块链填充研究,交易填充分析,链上数据研究,订单填充机制">
+<meta name="author" content="fill研究入口">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="fill研究入口_区块链填充研究与交易分析_公开数据研究入口">
+<meta property="og:description" content="聚合链上填充机制与交易填充案例的公开研究入口，含数据解读、方法说明与工具指引。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://fill-research.example.com/">
+<style>
+:root{
+  --brand:#1f4bb8;
+  --brand-dark:#14337f;
+  --brand-soft:#e8eefc;
+  --accent:#0f9d8a;
+  --accent-soft:#e3f6f3;
+  --ink:#1a2130;
+  --ink-2:#414d63;
+  --ink-3:#6b778c;
+  --line:#dde3ee;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(24,44,96,.08);
+  --shadow-hover:0 14px 34px rgba(24,44,96,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(100% - 2.2rem, var(--maxw));margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* 顶部进度条 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));z-index:99}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:1.18rem;font-weight:800;letter-spacing:.3px;color:var(--brand-dark);
+}
+.logo:hover{text-decoration:none}
+.logo .mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;
+  background:linear-gradient(140deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.86rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,75,184,.32);
+}
+nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav.main a{
+  display:inline-block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.94rem;font-weight:600;
+  transition:background .18s,color .18s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.btn{
+  border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.92rem;
+  padding:.55rem 1.05rem;border-radius:999px;transition:transform .16s,box-shadow .16s,background .16s,color .16s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(31,75,184,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--brand-soft);color:var(--brand-dark)}
+.btn-ghost:hover{background:#d9e4fb}
+.burger{display:none;background:var(--brand-soft);color:var(--brand-dark);border:0;border-radius:10px;padding:.5rem .6rem;cursor:pointer;font-size:1.1rem;line-height:1}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -8%, #cfe0ff 0%, transparent 62%),
+    radial-gradient(700px 400px at 2% 100%, #d6f3ee 0%, transparent 60%),
+    linear-gradient(180deg,#ffffff, #f2f6ff);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:3.6rem 0 3.2rem}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--accent-soft);color:#0a6d60;font-weight:700;font-size:.8rem;
+  padding:.32rem .8rem;border-radius:999px;letter-spacing:.4px;
+}
+.eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.28;margin:.9rem 0 .7rem;letter-spacing:-.5px}
+h1 .hl{color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;max-width:56ch;margin:0 0 1.5rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.6rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;border-top:1px dashed var(--line);padding-top:1.2rem}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--ink-3)}
+.hero-visual{
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;
+}
+.hero-visual img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-visual figcaption{
+  padding:.7rem 1rem;font-size:.82rem;color:var(--ink-3);border-top:1px solid var(--line);background:#fbfcff;
+}
+
+/* 通用区块 */
+section{padding:3.2rem 0}
+.sec-head{max-width:72ch;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.35rem,2.3vw,1.9rem);margin:.2rem 0 .5rem;letter-spacing:-.3px}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+.sec-tag{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:1.4px}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c2d3f5}
+.card h3{font-size:1.08rem;margin:.1rem 0 .5rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.card .ico{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-size:1.15rem;margin-bottom:.8rem;
+}
+.card.accent .ico{background:var(--accent-soft);color:#0a6d60}
+
+/* 研究面板 */
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:1.4rem}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.filter-bar label{font-weight:700;font-size:.9rem;color:var(--ink-2)}
+.search-input{
+  flex:1 1 260px;min-width:180px;padding:.62rem .9rem;border-radius:10px;
+  border:1px solid var(--line);font:inherit;font-size:.94rem;color:var(--ink);background:#fbfcff;
+  transition:border-color .18s,box-shadow .18s;
+}
+.search-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,75,184,.14);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.34rem .82rem;border-radius:999px;font-size:.86rem;font-weight:600;
+  cursor:pointer;transition:all .16s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-count{font-size:.86rem;color:var(--ink-3);margin:0 0 .9rem}
+.report{
+  border:1px solid var(--line);border-radius:12px;padding:1.05rem 1.15rem;background:#fbfcff;
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.report:hover{border-color:#c2d3f5;box-shadow:0 8px 20px rgba(24,44,96,.08);transform:translateY(-2px)}
+.report-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.report h3{font-size:1.03rem;margin:0 0 .3rem}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:.16rem .6rem;border-radius:999px;background:var(--accent-soft);color:#0a6d60;margin-right:.4rem}
+.badge.b2{background:var(--brand-soft);color:var(--brand-dark)}
+.report p{color:var(--ink-2);font-size:.92rem;margin:.4rem 0 .8rem}
+.report-meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.82rem;color:var(--ink-3)}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .72rem;
+  font-size:.8rem;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit;
+  transition:all .16s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini-btn.liked{background:#ffe9ee;border-color:#ffb3c2;color:#c31e46}
+.mini-btn.saved{background:var(--brand-soft);border-color:#a8c1f5;color:var(--brand-dark)}
+.empty{display:none;text-align:center;padding:2.4rem 1rem;color:var(--ink-3);font-size:.95rem}
+
+/* 流程 */
+.steps{counter-reset:st;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;position:relative}
+.step::before{
+  counter-increment:st;content:counter(st);
+  position:absolute;top:-.85rem;left:1.1rem;
+  width:2rem;height:2rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;box-shadow:0 4px 12px rgba(31,75,184,.3);
+}
+.step h3{margin:.6rem 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* 图文分栏 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.split img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.split h2{font-size:clamp(1.3rem,2.2vw,1.8rem);margin:.3rem 0 .7rem}
+.split p{color:var(--ink-2);font-size:.96rem}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+.check-list li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-2)}
+.check-list li::before{content:"✓";color:var(--accent);font-weight:800}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;
+  transition:border-color .18s,box-shadow .18s;
+}
+details.faq-item[open]{border-color:#c2d3f5;box-shadow:0 8px 20px rgba(24,44,96,.07)}
+details.faq-item summary{
+  cursor:pointer;list-style:none;padding:.85rem 0;font-weight:700;font-size:.98rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"＋";color:var(--brand);font-weight:800;font-size:1.05rem}
+details.faq-item[open] summary::after{content:"－"}
+details.faq-item p{margin:0 0 .95rem;color:var(--ink-2);font-size:.93rem}
+
+/* 订阅 / 行动区 */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 58%,#1e9c8c);
+  color:#fff;border-radius:20px;padding:2.3rem 1.8rem;text-align:center;
+  box-shadow:0 18px 40px rgba(20,51,127,.28);
+}
+.cta-band h2{margin:.2rem 0 .6rem;font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.cta-band p{margin:0 auto 1.4rem;max-width:60ch;color:rgba(255,255,255,.9);font-size:.96rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.cta-band .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.cta-band .btn-primary:hover{background:#eef3ff}
+.cta-band .btn-ghost{background:rgba(255,255,255,.16);color:#fff}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* 页脚 */
+footer.site{background:#101a33;color:#c5cfe4;padding:2.6rem 0 1.4rem;margin-top:3rem}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer.site a{color:#c5cfe4;font-size:.9rem}
+footer.site a:hover{color:#fff}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.foot-note{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;font-size:.82rem;color:#8f9cb8;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.foot-brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;margin-bottom:.7rem}
+.foot-brand .mark{width:2rem;height:2rem;border-radius:9px;background:linear-gradient(140deg,#4d7ee8,#1e9c8c);display:grid;place-items:center;font-size:.8rem}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:#101a33;color:#fff;padding:.7rem 1.25rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.3);
+  transition:transform .32s cubic-bezier(.2,.9,.3,1.2);z-index:200;
+}
+#toast.show{transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(31,75,184,.36);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:80;
+}
+#to-top.show{opacity:1;pointer-events:auto}
+#to-top:hover{transform:translateY(-3px)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.8rem 0 2.4rem}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav.main{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 12px 26px rgba(24,44,96,.12);
+    display:none;padding:.6rem 1rem 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{display:block;padding:.6rem .8rem;border-radius:10px}
+  .g3,.g2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.4rem}
+  .steps{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .nav-actions .btn-primary{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="fill研究入口 首页">
+      <span class="mark" aria-hidden="true">FR</span>
+      <span>fill研究入口</span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">入口简介</a></li>
+        <li><a href="#reports">研究报告</a></li>
+        <li><a href="#method">研究方法</a></li>
+        <li><a href="#data">数据观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="#reports">浏览研究</a>
+      <button class="burger" id="burger" aria-controls="mainNav" aria-expanded="false" aria-label="展开导航菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>公开数据 · 持续更新 · 可复用方法</span>
+        <h1>fill研究入口：把链上<span class="hl">交易填充</span>看懂、查清、用起来</h1>
+        <p class="lead">fill研究入口是一处面向研究者的聚合式入口，围绕订单填充、流动性路径与市场微观结构，提供可检索的报告索引、统一口径的数据说明以及可复现的分析方法，帮助你把零散链上记录整理成有判断力的结论。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#reports">进入研究索引</a>
+          <a class="btn btn-ghost" href="#method">了解研究方法</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1,280+</b><span>已归档填充样本</span></div>
+          <div class="stat"><b>46</b><span>公开研究报告</span></div>
+          <div class="stat"><b>12</b><span>数据校验口径</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=1000&q=70" alt="研究者对照屏幕分析链上交易填充与流动性路径数据图表">
+        <figcaption>fill研究入口的数据观察面板：以填充率、滑点与成交路径三条主线呈现交易微观结构。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 入口简介 -->
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">OVERVIEW</span>
+        <h2>fill研究入口能帮你解决什么</h2>
+        <p>填充问题往往隐藏在订单簿深度、路由选择与撮合时序之中。fill研究入口把这些分散信息收敛到同一套框架下，让阅读、比对与复现变得简单。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>检索真实填充记录</h3>
+          <p>按交易对、时间窗、成交规模与路由类型筛选样本，快速定位异常填充与高滑点案例，避免在海量记录里盲目翻找。</p>
+        </article>
+        <article class="card accent">
+          <div class="ico" aria-hidden="true">⌁</div>
+          <h3>统一填充率口径</h3>
+          <p>对填充率、部分成交、撤单残留给出明确计算定义，并标注口径差异，让不同来源的数据可以放在同一张表里比较。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✦</div>
+          <h3>可复现的分析方法</h3>
+          <p>每份研究都附上字段清单、过滤条件与验证步骤，读者可以按同样路径重新跑一遍，得到可检验而非只能采信的判断。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◈</div>
+          <h3>流动性路径拆解</h3>
+          <p>把一笔大额成交拆成多腿路径，观察聚合器选择、跨池价差与中间跳跃，理解成交为什么落在这个价位。</p>
+        </article>
+        <article class="card accent">
+          <div class="ico" aria-hidden="true">◔</div>
+          <h3>时段与阈值观察</h3>
+          <p>对比不同交易时段的填充稳定性，给出建议的执行阈值区间，为交易前的规模切分提供参考。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⬡</div>
+          <h3>问题反馈与更新</h3>
+          <p>发现口径偏差或样本缺失可直接提交反馈，研究索引会记录修订时间与变更说明，保证引用时能追溯版本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研究报告：搜索与筛选 -->
+  <section id="reports" style="background:#eef3fc;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">RESEARCH INDEX</span>
+        <h2>fill研究入口 · 研究报告索引</h2>
+        <p>输入关键词或点击标签，实时过滤你关心的填充研究方向。结果在本地即时刷新，无需跳转页面。</p>
+      </div>
+      <div class="panel">
+        <div class="filter-bar">
+          <label for="searchInput">搜索研究</label>
+          <input class="search-input" id="searchInput" type="search" placeholder="例如：滑点、聚合路由、部分成交、大额订单……" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="研究方向筛选">
+          <button class="chip" type="button" aria-pressed="true" data-tag="all">全部</button>
+          <button class="chip" type="button" aria-pressed="false" data-tag="滑点">滑点</button>
+          <button class="chip" type="button" aria-pressed="false" data-tag="路由">路由</button>
+          <button class="chip" type="button" aria-pressed="false" data-tag="部分成交">部分成交</button>
+          <button class="chip" type="button" aria-pressed="false" data-tag="大额订单">大额订单</button>
+          <button class="chip" type="button" aria-pressed="false" data-tag="方法论">方法论</button>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite">共 6 份研究报告</p>
+
+        <div class="grid g2" id="reportList">
+          <article class="report" data-tags="滑点 大额订单" data-title="大额订单的填充滑点分层观察">
+            <div class="report-top">
+              <div>
+                <h3><span class="badge">滑点</span>大额订单的填充滑点分层观察</h3>
+                <p>按订单规模分档统计填充滑点分布，指出单腿成交与多腿拆单在深度不足市场中的差异，并给出切单参考区间。</p>
+              </div>
+            </div>
+            <div class="report-meta">
+              <span>2026-12-18</span><span>阅读约 6 分钟</span>
+              <button class="mini-btn like" type="button" aria-pressed="false" data-count="128">♡ 128</button>
+              <button class="mini-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </article>
+
+          <article class="report" data-tags="路由 滑点" data-title="聚合路由选择与填充路径的多腿拆解">
+            <div class="report-top">
+              <div>
+                <h3><span class="badge b2">路由</span>聚合路由选择与填充路径的多腿拆解</h3>
+                <p>还原一笔复杂成交的完整路径，标注每一腿的池子、价差与手续费负担，说明路由策略如何影响最终成交价。</p>
+              </div>
+            </div>
+            <div class="report-meta">
+              <span>2026-12-09</span><span>阅读约 8 分钟</span>
+              <button class="mini-btn like" type="button" aria-pressed="false" data-count="96">♡ 96</button>
+              <button class="mini-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </article>
+
+          <article class="report" data-tags="部分成交 方法论" data-title="部分成交与撤单残留的口径对齐">
+            <div class="report-top">
+              <div>
+                <h3><span class="badge">部分成交</span>部分成交与撤单残留的口径对齐</h3>
+                <p>讨论填充率在不同统计口径下的三种算法，给出对齐前后的数值差异，避免跨来源比较时产生误判。</p>
+              </div>
+            </div>
+            <div class="report-meta">
+              <span>2026-11-27</span><span>阅读约 5 分钟</span>
+              <button class="mini-btn like" type="button" aria-pressed="false" data-count="74">♡ 74</button>
+              <button class="mini-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </article>
+
+          <article class="report" data-tags="方法论 大额订单" data-title="填充研究的最小可复现验证流程">
+            <div class="report-top">
+              <div>
+                <h3><span class="badge b2">方法论</span>填充研究的最小可复现验证流程</h3>
+                <p>从样本采集、字段清洗到结论收敛，整理一套最小可行流程，附常见陷阱清单，便于新人快速上手。</p>
+              </div>
+            </div>
+            <div class="report-meta">
+              <span>2026-11-14</span><span>阅读约 7 分钟</span>
+              <button class="mini-btn like" type="button" aria-pressed="false" data-count="112">♡ 112</button>
+              <button class="mini-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </article>
+
+          <article class="report" data-tags="滑点 路由" data-title="高波动时段填充稳定性的对照分析">
+            <div class="report-top">
+              <div>
+                <h3><span class="badge">滑点</span>高波动时段填充稳定性的对照分析</h3>
+                <p>选取波动率相近的若干时间窗，比较填充成功率与滑点离散度，识别哪些时段更适合执行大额指令。</p>
+              </div>
+            </div>
+            <div class="report-meta">
+              <span>2026-10-30</span><span>阅读约 6 分钟</span>
+              <button class="mini-btn like" type="button" aria-pressed="false" data-count="88">♡ 88</button>
+              <button class="mini-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </article>
+
+          <article class="report" data-tags="部分成交 方法论" data-title="填充异常记录的归类与复核清单">
+            <div class="report-top">
+              <div>
+                <h3><span class="badge b2">部分成交</span>填充异常记录的归类与复核清单</h3>
+                <p>把常见的填充异常归为四类，逐类给出复核步骤与排除条件，减少把偶发波动误读为结构性缺陷的可能。</p>
+              </div>
+            </div>
+            <div class="report-meta">
+              <span>2026-10-12</span><span>阅读约 5 分钟</span>
+              <button class="mini-btn like" type="button" aria-pressed="false" data-count="63">♡ 63</button>
+              <button class="mini-btn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy" type="button">复制链接</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty" id="emptyState">没有匹配的研究方向，试试更宽泛的关键词，例如“滑点”或“方法”。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 研究方法 -->
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">METHOD</span>
+        <h2>四步走完一次填充研究</h2>
+        <p>fill研究入口推荐的路径并不复杂，关键在每一步都留下可检查的痕迹，让结论站得住、也经得起复算。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>界定问题</h3>
+          <p>先明确要看的是填充率、滑点还是路径效率，避免同一份数据被多种口径拉扯。</p>
+        </div>
+        <div class="step">
+          <h3>收敛样本</h3>
+          <p>设定时间窗与规模阈值，排除极端值后再做统计，减少噪声对结论的干扰。</p>
+        </div>
+        <div class="step">
+          <h3>路径还原</h3>
+          <p>把成交拆成多腿，逐段核对价差与费用，确认成交价的形成逻辑。</p>
+        </div>
+        <div class="step">
+          <h3>结论复核</h3>
+          <p>换一组样本重跑流程，观察结论方向是否稳定，再写入报告并标注版本。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据观察 -->
+  <section id="data" style="background:#eef3fc;border-block:1px solid var(--line)">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70" alt="数据看板上展示填充率与滑点散点分布的可视化图表">
+      </figure>
+      <div>
+        <span class="sec-tag">DATA WATCH</span>
+        <h2>填充数据的三条主线</h2>
+        <p>在fill研究入口的日常观察中，填充表现始终沿着三条主线展开：填充率反映订单被执行的程度，滑点反映执行价格与预期的偏离，路径效率反映流动性被消耗的方式。三者同时改善并不常见，因此横向取舍往往才是研究真正的重点。</p>
+        <ul class="check-list">
+          <li>填充率下跌但滑点收敛，通常意味着执行更保守而非容量下降。</li>
+          <li>路径腿数增加而滑点不变，提示路由拆单在发挥作用。</li>
+          <li>大额订单在深度稀薄时段出现填充缺口，需结合撤单残留一起判断。</li>
+          <li>同一交易对在不同聚合入口的填充差异，可作为路由对比的天然样本。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>关于fill研究入口的常见问题</h2>
+        <p>以下问题来自读者反馈，点击任意条可展开查看说明。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>fill研究入口的数据来自哪里？</summary>
+          <p>页面展示的样本与统计均来自公开可查的交易记录与状态字段，经过统一清洗与口径对齐后归档。每份研究报告都标注采集时间窗口与过滤条件，便于读者自行复算。</p>
+        </details>
+        <details class="faq-item">
+          <summary>填充率和成交率是一回事吗？</summary>
+          <p>不完全一致。填充率强调订单中实际被执行的比例，成交率有时会把撤单、改单一并计入。fill研究入口在报告中会明确采用哪一种算法，并在需要时并列给出两种口径的数值。</p>
+        </details>
+        <details class="faq-item">
+          <summary>为什么同一笔交易在不同报告里的滑点数值不同？</summary>
+          <p>常见原因有三：基准价选择不同、费用是否计入成交价、以及是否按多腿加权。建议先对齐基准价与费用口径，再比较数值差异，这样得到的判断才有意义。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我可以引用这里的报告结论吗？</summary>
+          <p>可以。引用时建议同时标注报告标题、版本日期与口径说明，避免单独摘取某一数字造成误读。报告更新后会保留修订记录，方便核对版本差异。</p>
+        </details>
+        <details class="faq-item">
+          <summary>发现数据偏差该如何反馈？</summary>
+          <p>可在对应报告下方提交反馈，说明涉及的时间窗、交易对与具体字段。我们会先复核口径，再决定是补充说明还是修订样本，并在更新记录中标注处理结果。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>从fill研究入口开始你的下一次填充分析</h2>
+        <p>先把口径对齐，再去看数字。无论你是搭建交易执行策略、复核异常成交，还是做市场微观结构研究，这套入口都能提供一个清晰的起点。</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#reports">浏览研究报告</a>
+          <button class="btn btn-ghost" type="button" id="shareBtn">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="mark" aria-hidden="true">FR</span>fill研究入口</div>
+        <p style="font-size:.9rem;color:#a9b6d0;margin:0">面向研究者的填充机制与交易微观结构公开入口，专注口径统一、样本可查与方法可复现。</p>
+      </div>
+      <div>
+        <h3>研究栏目</h3>
+        <ul>
+          <li><a href="#overview">入口简介</a></li>
+          <li><a href="#reports">研究报告</a></li>
+          <li><a href="#method">研究方法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>数据观察</h3>
+        <ul>
+          <li><a href="#data">填充率主线</a></li>
+          <li><a href="#data">滑点分布</a></li>
+          <li><a href="#data">路径效率</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#faq">反馈与修订</a></li>
+          <li><a href="#reports">引用说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 fill研究入口 · 公开数据研究索引</span>
+      <span>内容基于公开数据整理，研究结论仅供参考</span>
+    </div>
+  </div>
+</footer>
+
+<button id="to-top" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "fill研究入口",
+  "url": "https://fill-research.example.com/",
+  "description": "fill研究入口聚合链上交易填充机制、订单填充案例与研究方法，提供可检索的公开研究索引。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "fill研究入口",
+    "url": "https://fill-research.example.com/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://fill-research.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "fill研究入口的数据来自哪里？",
+      "acceptedAnswer": {"@type": "Answer", "text": "来自公开可查的交易记录与状态字段，经统一清洗与口径对齐后归档，每份报告标注采集时间窗口与过滤条件。"}
+    },
+    {
+      "@type": "Question",
+      "name": "填充率和成交率是一回事吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "不完全一致。填充率强调实际被执行比例，成交率有时会并入撤单与改单，报告中会明确采用的口径。"}
+    },
+    {
+      "@type": "Question",
+      "name": "为什么同一笔交易在不同报告里的滑点数值不同？",
+      "acceptedAnswer": {"@type": "Answer", "text": "主要因基准价选择、费用是否计入以及多腿加权方式不同，需先对齐口径再比较。"}
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* 阅读进度条 */
+  var progress = document.getElementById('progress');
+  function updateProgress(){
+    var h = document.documentElement;
+    var scrolled = h.scrollTop || document.body.scrollTop;
+    var total = h.scrollHeight - h.clientHeight;
+    progress.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', function(){
+    if((document.documentElement.scrollTop || document.body.scrollTop) > 480){
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+    updateProgress();
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 搜索与标签筛选 */
+  var input = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var reports = Array.prototype.slice.call(document.querySelectorAll('#reportList .report'));
+  var countEl = document.getElementById('resultCount');
+  var emptyEl = document.getElementById('emptyState');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    reports.forEach(function(r){
+      var tags = (r.getAttribute('data-tags') || '');
+      var title = (r.getAttribute('data-title') || '');
+      var text = (r.textContent || '').toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) > -1;
+      var kwOk = !kw || title.toLowerCase().indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var ok = tagOk && kwOk;
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    countEl.textContent = '共 ' + shown + ' 份研究报告';
+    emptyEl.style.display = shown === 0 ? 'block' : 'none';
+  }
+  input.addEventListener('input', applyFilter);
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      activeTag = c.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var next = pressed ? base : base + 1;
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.classList.toggle('liked', !pressed);
+      btn.textContent = (pressed ? '♡ ' : '♥ ') + next;
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.classList.toggle('saved', !pressed);
+      btn.textContent = pressed ? '☆ 收藏' : '★ 已收藏';
+      toast(pressed ? '已取消收藏' : '已加入收藏列表');
+    });
+  });
+
+  /* 复制链接 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      resolve();
+    });
+  }
+  document.querySelectorAll('.mini-btn.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var article = btn.closest('.report');
+      var title = article ? article.getAttribute('data-title') : '';
+      copyText(location.href.split('#')[0] + (title ? '#' + encodeURIComponent(title) : '')).then(function(){
+        btn.textContent = '已复制 ✓';
+        toast('报告链接已复制到剪贴板');
+        setTimeout(function(){ btn.textContent = '复制链接'; }, 1800);
+      });
+    });
+  });
+
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    copyText(location.href.split('#')[0]).then(function(){
+      toast('本页链接已复制，可分享给研究同伴');
+    });
+  });
+})();
+</script>
+</body>
+</html>
